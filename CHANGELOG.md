@@ -179,7 +179,7 @@ Brimline 0.2.0 is the first version under the name Brimline (it was Sightglass),
 
 ## [0.1.0] - 2026-10-25
 
-First version, private: the repository and the site are not public yet. The full notes are in [docs/releases/v0.1.0.md](https://github.com/ThanaelFontaine/Sightglass/blob/v0.1.0/docs/releases/v0.1.0.md).
+First version, private: the repository and the site are not public yet. The full notes are in [docs/releases/v0.1.0.md](https://github.com/ThanaelFontaine/Brimline/blob/v0.1.0/docs/releases/v0.1.0.md).
 
 ### What does not work yet
 

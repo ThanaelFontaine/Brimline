@@ -42,7 +42,7 @@ Detail and reasons are in the sections below; this table is what the code does, 
 | Grok | `~/.grok` | `auth.json` in it, read only, no link followed | nothing | `https://cli-chat-proxy.grok.com/v1/billing?format=credits` |
 | Cursor | `~/Library/Application Support/Cursor/User/globalStorage/state.vscdb` | that database, read only, creating nothing in Cursor's folder | nothing | `https://cursor.com/api/usage-summary` |
 
-Every provider but Claude is off until you turn it on, and an account marked "Do not read" has no file of the provider opened by Brimline's discovery or readings (no sign-in file, no settings file, no Keychain item, no request). One exception, named: the status line command `brimline report claude --statusline --account auto`, which Claude Code runs, reads the `.claude.json` of the folder in use whatever the mark (see "Claude Code reports" below). Nothing is ever written in a provider's folder.
+Every provider but Claude is off until you turn it on, and an account marked "Do not read" has no file of the provider opened by Brimline's discovery or readings (no sign-in file, no settings file, no Keychain item, no request). One exception, named: the status line command `brimline report claude --statusline --account auto`, which Claude Code runs, reads the `.claude.json` of the folder in use whatever the mark (see "Claude Code reports" below). Brimline itself never writes in a provider's folder; for Gemini, Google's program may write its own files (see the Gemini section).
 
 ### Providers are off until you turn them on
 
@@ -55,7 +55,7 @@ Every provider but Claude is off until you turn it on, and an account marked "Do
   - A token goes in a header only if it is printable text with no space or line break, and only to the reader's listed URL.
   - What a provider sends is data, never an instruction: names are kept only if they are 64 characters at most among letters, digits, `.`, `_`, `-` and the space; percentages are held between 0 and 100 (a value that is not a number is dropped); reset times must be between one day ago and 400 days ahead.
   - An answer that is not the expected one (other JSON, a page) is shown as "The provider changed its answer" and never as a number. The cache keeps a fingerprint of the keys of the last answer (SHA-256), with no value in it. `brimline status --live --shape` prints the keys and the types of an answer, never a value.
-  - Nothing is ever written, renewed or moved at a provider.
+  - Brimline itself never writes, renews or moves anything at a provider; for Gemini, Google's own program may renew its sign-in (see the Gemini section).
 
 ### What it looks at for ChatGPT (Codex)
 
