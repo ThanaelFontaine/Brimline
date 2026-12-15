@@ -6,6 +6,10 @@ The version lives in the `VERSION` file. `0.0.0` is the development version: not
 
 ## [Unreleased]
 
+### Added
+
+- **An iPhone widget, in `extras/iphone-widget/`.** A large Home Screen widget for the Scriptable app, one line per account as in Brimline's window: color, name, the 5 hour session and the week with gauge and percentage, and when the tightest limit resets. On the Mac, `export.sh` (run every 5 minutes by a LaunchAgent that `install.sh` sets up) writes the numbers of the cache to Scriptable's iCloud Drive folder, without id, folder, path or organization, and without hidden accounts. Nothing changes in the app: the export reads `brimline status --json` only.
+
 ### Changed
 
 - **`docs/install.md` documents `--with-percent` for `swift run brimline-snapshots` (QUOTA-16).** The option turns the percentage on in the menu bar, for the older image; the default captures have it off. Documentation only: nothing changes in the app.
