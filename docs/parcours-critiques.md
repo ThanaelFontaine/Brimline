@@ -12,7 +12,7 @@ The journeys to replay before each release to prove that Brimline (the macOS men
 ### J1: text rules
 
 - Proves: no em or en dash, no personal data (home paths, personal addresses) and no old product name in tracked text files.
-- How: `pip install --require-hashes --only-binary :all: -r scripts/requirements-check.txt` (once, PyYAML is required), then `python3 scripts/check_text.py`
+- How: `pip install --require-hashes --only-binary :all: -r scripts/requirements-check.txt` (once, PyYAML is required; the pinned wheels cover CPython 3.10 to 3.14, so use one of these versions), then `python3 scripts/check_text.py`
 - Expected: exit code 0.
 - Automated: CI (step "Text rules").
 - Result on 2026-10-28: green.
