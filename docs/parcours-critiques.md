@@ -31,8 +31,8 @@ The journeys to replay before each release to prove that Brimline (the macOS men
 - Result on 2026-11-04: green (76 tests).
 - Result on 2026-11-06: green (76 tests).
 - Result on 2026-11-20: green (103 tests, against 76: the workflow checks of `check_text` add theirs).
-- Result on 2026-11-27: green (106 tests).
 - Result on 2026-11-26: green (106 tests: 103 on `main` before QUOTA-10, plus its three design board tests).
+- Result on 2026-11-27: green (106 tests).
 
 ### J3: the Swift package builds
 
@@ -98,14 +98,14 @@ The journeys to replay before each release to prove that Brimline (the macOS men
 ### J8: no secret in logs, cache, settings or answers
 
 - Proves: seeded tokens are found nowhere in the cache, the settings, the JSON of the command and the MCP answers; the cached types have no field able to hold a token; a token printed by Claude Code never reaches a report; sign-in files are read safely; provider response shapes are keys, not data; a provider that is off is not touched.
-- How: `swift test --filter "LeakTests|SecretFileTests|HardeningTests|ResponseShapeTests|ConsentTests|MCPServerTests|AgentsDocExampleTests|AgentProviderTests|RegistryTests|HTTPAllowListTests"`, and `grep -rnE "NSLog|os_log|Logger\(" Sources` (the code writes no system log).
+- How: `swift test --filter "LeakTests|SecretFileTests|HardeningTests|ResponseShapeTests|ConsentTests|MCPServerTests|AgentsDocExampleTests|AgentProviderTests|RegistryTests|HTTPAllowListTests|IdentityFilterTests|CommandLineIdentityTests|SocleTests"`, and `grep -rnE "NSLog|os_log|Logger\(" Sources` (the code writes no system log).
 - Expected: tests pass; the grep finds nothing.
 - Automated: tests yes (part of J4); the grep is manual.
 - Result on 2026-10-28: green (70 tests in 11 suites; grep empty). Not verified: the system log of a real session (see J10).
 - Result on 2026-11-04: green (70 tests in 11 suites; grep empty).
 - Result on 2026-11-06: green (70 tests in 11 suites; grep of `NSLog|os_log|Logger(` in `Sources` empty).
 - Result on 2026-11-20: green (83 tests in 13 suites, with `IdentityFilterTests` and `CommandLineIdentityTests`; grep of `NSLog|os_log|Logger(` in `Sources` empty).
-- Result on 2026-11-27: green (70 tests in 11 suites; grep of `NSLog|os_log|Logger(` in `Sources` empty). The choice "Do not read" (QUOTA-44) is respected, shown by `SocleTests` and `ConsentTests` and by three mutations by hand, each undone after the run and each caught: a "Do not read" Claude folder opened anyway at discovery (4 failing assertions: the files opened are counted); the last known identity of such a folder ignored (3 tests fail); the registry no longer limiting each client to the `allowedURLs` of its reader (2 tests fail: `Providers.make` and "A reader that forgets to restrict its client cannot call an URL it did not declare").
+- Result on 2026-11-27: green (70 tests in 11 suites with the filter of that day, which left out `IdentityFilterTests`, `CommandLineIdentityTests` and `SocleTests`; the filter above now names them: 93 tests in 14 suites, all passing on 2026-12-21 on `main` at 83477fd; grep of `NSLog|os_log|Logger(` in `Sources` empty). The choice "Do not read" (QUOTA-44) is respected, shown by `SocleTests` and `ConsentTests` and by three mutations by hand, each undone after the run and each caught: a "Do not read" Claude folder opened anyway at discovery (4 failing assertions: the files opened are counted); the last known identity of such a folder ignored (3 tests fail); the registry no longer limiting each client to the `allowedURLs` of its reader (2 tests fail: `Providers.make` and "A reader that forgets to restrict its client cannot call an URL it did not declare").
 
 ### J9: the `brimline` command and the MCP server
 
