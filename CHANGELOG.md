@@ -8,6 +8,7 @@ The version lives in the `VERSION` file. `0.0.0` is the development version: not
 
 ### Changed
 
+- **Four images of the provider states show the current Gemini sentence (QUOTA-119).** `qa-panel-provider-states-2` and `qa-panel-provider-states-fr`, light and dark, still said Gemini CLI where the app says Antigravity since 0.3.6. Images only.
 - **`docs/install.md` documents `--with-percent` for `swift run brimline-snapshots` (QUOTA-16).** The option turns the percentage on in the menu bar, for the older image; the default captures have it off. Documentation only: nothing changes in the app.
 
 ### Fixed
