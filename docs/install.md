@@ -21,7 +21,7 @@ The script ([readable here](https://brimline.thanaelfontaine.eu/install.sh)):
 5. links the command at `~/.local/bin/brimline` (never over a file that is not a link);
 6. opens the app.
 
-It asks for no administrator password. Options: `BRIMLINE_VERSION=0.3.5` installs that version, `BRIMLINE_INSTALL_DIR=/path` installs the app somewhere else (for example `curl -fsSL https://brimline.thanaelfontaine.eu/install.sh | BRIMLINE_INSTALL_DIR=~/Applications sh`; on macOS 27, Brimline then refuses to hide icons until it is in `/Applications`).
+It asks for no administrator password. Options: `BRIMLINE_VERSION=0.3.6` installs that version, `BRIMLINE_INSTALL_DIR=/path` installs the app somewhere else (for example `curl -fsSL https://brimline.thanaelfontaine.eu/install.sh | BRIMLINE_INSTALL_DIR=~/Applications sh`; on macOS 27, Brimline then refuses to hide icons until it is in `/Applications`).
 
 ## 2. The disk image
 
@@ -60,7 +60,7 @@ Then link your accounts: [accounts.md](accounts.md).
 
 - **No Dock icon.** Brimline lives in the menu bar only: look for the gauge at the top right of the screen (the upright glyph while no account has a number yet). Opening the app again (from Finder or Spotlight) while it runs opens its settings.
 - **Gatekeeper.** The release is signed with Brimline's own self-signed certificate (0.3.0 and before: ad hoc), not with an Apple Developer identity, and it is not notarized. macOS checks apps that carry the quarantine flag, which browsers set on what they download: so the disk image downloaded in a browser needs **Open Anyway** once (above). In our tests (macOS 27), the app installed by the one-line script, or built from the source, did not carry that flag (checked with `xattr`).
-- **Keychain.** Brimline reads each Claude Code sign-in with the `/usr/bin/security` tool. In our tests no prompt appeared; if macOS asks, read the prompt before allowing. See [accounts.md](accounts.md) and [SECURITY.md](../SECURITY.md).
+- **Keychain.** Brimline reads each Claude Code sign-in with the `/usr/bin/security` tool. In our tests no prompt appeared. If macOS asks, choose **Allow** (this time only) or **Deny**, not **Always Allow**: according to [Apple's guide](https://support.apple.com/guide/keychain-access/if-youre-asked-for-access-to-your-keychain-kyca1243/mac), Always Allow lets the app retrieve the password again without asking, so the `security` tool would be added to the item's access list and could then read the sign-in without a prompt, for any process of your account that runs it (our reading of Apple's description, not a behavior we tested). Allow asks again at the next reading. See [accounts.md](accounts.md) and [SECURITY.md](../SECURITY.md).
 - **Open at login.** When you turn it on (Settings, General), Brimline writes `~/Library/LaunchAgents/eu.thanaelfontaine.brimline.plist`; macOS may then notify you that a background item was added. Turning the option off removes the file.
 - **Tried on:** Apple silicon, macOS 27. Intel Macs get the same universal app, not tried on one yet; macOS 14 is the minimum it builds for, not yet tried on a real Sonoma Mac.
 
@@ -104,6 +104,7 @@ swift build                     # debug build
 swift test                      # tests (Swift Testing)
 swift run brimline status       # the command, from the sources
 swift run brimline-snapshots    # renders docs/images/ from fictitious data
+swift run brimline-snapshots --with-percent /tmp/with-percent    # same, with the percentage on in the menu bar (the older image; the default captures have it off); name a folder, or it overwrites docs/images/
 pip install --require-hashes --only-binary :all: -r scripts/requirements-check.txt   # once: PyYAML for the workflow checks
 python3 scripts/check_text.py   # text rules
 ```
