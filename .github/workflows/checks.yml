@@ -2,6 +2,7 @@
 # tests of the repository scripts, then the Swift package (build, tests) and the app bundle
 # (scripts/build_app.sh, universal) and its DMG
 # (scripts/build_dmg.sh, which also needs Python 3.11 or later, already on the runner). The
+# job "secrets" looks for secrets in the history (scripts/scan_secrets.sh, gitleaks). The
 # release workflow starts only after a green run of this one on main.
 #
 # Runner: the runners hosted by GitHub (macos-latest), never a machine of the maintainer. The
@@ -78,3 +79,35 @@ jobs:
 
       - name: DMG
         run: scripts/build_dmg.sh
+
+  # Secrets in the history of the checked commit (for a pull request, its merge commit: main and
+  # the commits of the pull request). A finding fails the run, so nothing is released either.
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      # Read in the checksums file of that release on 2026-12-26.
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The official Linux binary, refused when its SHA-256 is not the one written above.
+      # Dependabot does not see it: a new version is a change of the two values.
+      - name: gitleaks, pinned
+        run: |
+          curl --silent --show-error --fail --location --proto '=https' \
+            --output "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+
+      - name: A planted fake secret fails the scan
+        run: |
+          GITLEAKS="$RUNNER_TEMP/gitleaks" python3 -m unittest discover -s tests -p test_scan_secrets.py -v
+
+      - name: Secret scan
+        run: scripts/scan_secrets.sh "$RUNNER_TEMP/gitleaks"
