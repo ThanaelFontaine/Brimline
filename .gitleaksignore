@@ -1,0 +1,21 @@
+# Findings of the secret scan (scripts/scan_secrets.sh) set aside one by one, each by its
+# fingerprint "commit:file:rule:line". Never a path, a rule or a line without its commit:
+# tests/test_scan_secrets.py refuses it. A real secret is never listed here: it is revoked.
+#
+# All of the entries below are made up tokens written for the tests (checked on 26 December 2026):
+# their claims are fictitious and their signature is 19 bytes long, where a real HS256 signature
+# has 32 and an RS256 one at least 256.
+
+# CursorTests.swift, "seedToken": invented Cursor sign-in token (user "user_01SEED").
+2ff024ddb3630eeecbfd7107bae9e9d64751f088:tests/BrimlineCoreTests/Providers/CursorTests.swift:jwt:25
+42817288260a75aaa294d96cee3bb4089e9f06d3:tests/BrimlineCoreTests/Providers/CursorTests.swift:jwt:25
+# The same token with a later expiry date.
+05630063e5c5603bd0406fd08ae31248704e3710:tests/BrimlineCoreTests/Providers/CursorTests.swift:jwt:28
+cd6b9b1e2d47780276834baebaeb0085d1a13759:tests/BrimlineCoreTests/Providers/CursorTests.swift:jwt:28
+
+# Fixtures/codex-auth-chatgpt.json, "id_token" (address someone@example.com) and "access_token":
+# invented Codex sign-in.
+43d87c3df3f800c41c5a5b470fe1ac0a662a9171:tests/BrimlineCoreTests/Fixtures/codex-auth-chatgpt.json:jwt:5
+43d87c3df3f800c41c5a5b470fe1ac0a662a9171:tests/BrimlineCoreTests/Fixtures/codex-auth-chatgpt.json:jwt:6
+755673f9a350887e5efa241c5d686848853b3821:tests/BrimlineCoreTests/Fixtures/codex-auth-chatgpt.json:jwt:5
+755673f9a350887e5efa241c5d686848853b3821:tests/BrimlineCoreTests/Fixtures/codex-auth-chatgpt.json:jwt:6

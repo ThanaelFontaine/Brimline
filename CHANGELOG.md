@@ -6,6 +6,11 @@ The version lives in the `VERSION` file. `0.0.0` is the development version: not
 
 ## [Unreleased]
 
+### Security
+
+- **The CI looks for secrets on every pull request and every push to main (QUOTA-29).** A new job of the Checks workflow runs gitleaks 8.30.1, its binary checked against its SHA-256, over the history of the checked commit: a secret fails the run, so nothing is released either, even when a later commit removed it. The eight findings of the existing history are made up tokens of the tests, set aside one by one in `.gitleaksignore`.
+- **The workflow check refuses an expression `${{ }}` in a `run:` script, however it is written (CORE-1298).** Nothing changes in the app.
+
 ### Changed
 
 - **Four images of the provider states show the current Gemini sentence (QUOTA-119).** `qa-panel-provider-states-2` and `qa-panel-provider-states-fr`, light and dark, still said Gemini CLI where the app says Antigravity since 0.3.6. Images only.
