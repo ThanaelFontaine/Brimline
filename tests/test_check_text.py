@@ -305,6 +305,23 @@ class WorkflowCheckTest(unittest.TestCase):
             with self.subTest(name):
                 self.assertNotEqual(structure_problems(text), [], name)
 
+    def test_an_expression_in_a_script_is_refused_however_it_is_written(self):
+        step = HEAD + "    runs-on: macos-latest\n    steps:\n      - run: "
+        written = {
+            "plain": "echo ${{ github.event.pull_request.title }}\n",
+            "block": "|\n          echo ${{ github.sha }}\n",
+            "escaped dollar": '"echo \\x24{{ github.sha }}"\n',
+            "escaped dollar, four digits": '"echo \\u0024{{ github.sha }}"\n',
+            "escaped brace": '"echo $\\x7b{ github.sha }}"\n',
+        }
+        for name, run in written.items():
+            with self.subTest(name):
+                self.assertEqual(structure_problems(step + run),
+                                 ["jobs.a.steps[0].run: expression in a script (pass the value through env)"])
+        self.assertEqual(structure_problems(step + 'echo "$SHA"\n        env:\n          SHA: ${{ github.sha }}\n'), [])
+        out = run_in_repo({WF: LOCAL_WF, ACTION_FILE: COMPOSITE.replace("run: id", "run: echo ${{ inputs.x }}")})
+        self.assertIn(f"{ACTION_FILE}: runs.steps[1].run: expression in a script", out.stdout)
+
     def test_the_structure_check_fails_closed_without_pyyaml(self):
         saved = check_text.yaml
         check_text.yaml = None

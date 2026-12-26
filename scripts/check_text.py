@@ -36,8 +36,10 @@ B. A structure check: the file is parsed by PyYAML (version pinned by hashes in
    is checked: "runs-on" is one label of HOSTED_LABELS (a string, or a one item list), the "uses"
    of a job is a local workflow "./.github/workflows/...", every "steps[].uses" follows the rules
    of A, "container" (a string or a mapping with "image") and "services.*.image" carry a
-   "@sha256:" digest, and no string of the file holds "self-hosted". A parse error, an
-   unexpected type or a missing PyYAML fail the check (fail closed).
+   "@sha256:" digest, and no string of the file holds "self-hosted". No "steps[].run" holds a
+   "${{" expression, read once decoded by the parser (so a YAML escape hides nothing): a value
+   goes to a script through "env". A parse error, an unexpected type or a missing PyYAML fail
+   the check (fail closed).
 
 C. A check of the local actions: every "uses: ./<path>" of a workflow (and of the action files it
    reaches) must point to a folder holding a tracked action.yml or action.yaml. That file goes through
@@ -472,10 +474,13 @@ def steps_problems(place, steps):
     for rank, step in enumerate(steps):
         if not isinstance(step, dict):
             problems.append(f"{place}.steps[{rank}]: the step is not a mapping")
-        elif "uses" in step:
+            continue
+        if "uses" in step:
             reason = action_problem(step["uses"])
             if reason:
                 problems.append(f"{place}.steps[{rank}].uses: {reason}")
+        if "${{" in str(step.get("run", "")):
+            problems.append(f"{place}.steps[{rank}].run: expression in a script (pass the value through env)")
     return problems
 
 
